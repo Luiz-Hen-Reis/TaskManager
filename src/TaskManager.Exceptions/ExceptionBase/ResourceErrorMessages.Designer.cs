@@ -70,6 +70,15 @@ namespace TaskManager.Exceptions.ExceptionBase {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Task Not Found.
+        /// </summary>
+        public static string TASK_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("TASK_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Title is required.
         /// </summary>
         public static string TITLE_IS_REQUIRED {

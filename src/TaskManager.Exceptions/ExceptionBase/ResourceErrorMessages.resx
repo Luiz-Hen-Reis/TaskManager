@@ -120,6 +120,9 @@
   <data name="DESCRIPTION_TOO_LONG" xml:space="preserve">
     <value>Description must have a maximum of 500 characters</value>
   </data>
+  <data name="TASK_NOT_FOUND" xml:space="preserve">
+    <value>Task Not Found</value>
+  </data>
   <data name="TITLE_IS_REQUIRED" xml:space="preserve">
     <value>Title is required</value>
   </data>
