@@ -5,7 +5,7 @@ using TaskManager.Domain.Repositories.Tasks;
 
 namespace TaskManager.Infra.DataAccess.Repositories;
 
-internal class TasksRepository : ITasksReadOnlyRepository, ITasksWriteOnlyRepository
+internal class TasksRepository : ITasksReadOnlyRepository, ITasksWriteOnlyRepository, ITasksUpdateOnlyRepository
 {
     private readonly TaskManagerDbContext _dbContext;
 
@@ -31,8 +31,18 @@ internal class TasksRepository : ITasksReadOnlyRepository, ITasksWriteOnlyReposi
         return await query.Skip(page - 1).Take(pageSize).ToListAsync();
     }
 
-    public async Task<TaskItem?> GetById(Guid id)
+     async Task<TaskItem?> ITasksReadOnlyRepository.GetById(Guid id)
     {
         return await _dbContext.Tasks.AsNoTracking().SingleOrDefaultAsync(task => task.Id == id);
+    }
+
+     async Task<TaskItem?> ITasksUpdateOnlyRepository.GetById(Guid id)
+    {
+        return await _dbContext.Tasks.SingleOrDefaultAsync(task => task.Id == id);
+    }
+
+    public void Update(TaskItem task)
+    {
+        _dbContext.Tasks.Update(task);
     }
 }
