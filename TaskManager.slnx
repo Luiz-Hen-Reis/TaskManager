@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TaskManager.API/TaskManager.API.csproj" />
+    <Project Path="src/TaskManager.Application/TaskManager.Application.csproj" />
+    <Project Path="src/TaskManager.Communication/TaskManager.Communication.csproj" />
+    <Project Path="src/TaskManager.Domain/TaskManager.Domain.csproj" />
+    <Project Path="src/TaskManager.Exceptions/TaskManager.Exceptions.csproj" />
+    <Project Path="src/TaskManager.Infra/TaskManager.Infra.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>
