@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using TaskManager.Domain.Repositories;
 using TaskManager.Domain.Repositories.Tasks;
 using TaskManager.Infra.DataAccess;
 using TaskManager.Infra.DataAccess.Repositories;
@@ -17,6 +18,7 @@ public static class DependencyInjectionExtension
 
     public static void AddRepositories(IServiceCollection services)
     {
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<ITasksReadOnlyRepository, TasksRepository>();
     }
 
