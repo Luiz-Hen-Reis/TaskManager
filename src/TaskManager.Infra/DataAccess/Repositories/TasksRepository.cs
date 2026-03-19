@@ -1,0 +1,28 @@
+﻿using Microsoft.EntityFrameworkCore;
+using TaskManager.Domain.Entities;
+using TaskManager.Domain.Enums;
+using TaskManager.Domain.Repositories.Tasks;
+
+namespace TaskManager.Infra.DataAccess.Repositories;
+
+public class TasksRepository : ITasksReadOnlyRepository
+{
+    private readonly TaskManagerDbContext _dbContext;
+
+    public TasksRepository(TaskManagerDbContext dbContext)
+    {
+        _dbContext = dbContext;
+    }
+
+    public async Task<List<TaskItem>> GetAllPaged(int page = 1, int pageSize = 10, TaskItemStatus? status = null)
+    {
+        var query = _dbContext.Tasks.AsNoTracking();
+
+        if (status.HasValue)
+        {
+            query = query.Where(t => t.Status == status);
+        }
+
+        return await query.Skip(page - 1).Take(pageSize).ToListAsync();
+    }
+}
