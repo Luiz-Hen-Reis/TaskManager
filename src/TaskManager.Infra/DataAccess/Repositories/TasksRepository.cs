@@ -5,13 +5,18 @@ using TaskManager.Domain.Repositories.Tasks;
 
 namespace TaskManager.Infra.DataAccess.Repositories;
 
-public class TasksRepository : ITasksReadOnlyRepository
+internal class TasksRepository : ITasksReadOnlyRepository, ITasksWriteOnlyRepository
 {
     private readonly TaskManagerDbContext _dbContext;
 
     public TasksRepository(TaskManagerDbContext dbContext)
     {
         _dbContext = dbContext;
+    }
+
+    public async Task Add(TaskItem task)
+    {
+        _dbContext.Tasks.Add(task);
     }
 
     public async Task<List<TaskItem>> GetAllPaged(int page = 1, int pageSize = 10, TaskItemStatus? status = null)
