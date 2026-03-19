@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using TaskManager.Application.AutoMapper;
 using TaskManager.Application.UseCases.Tasks.GetAllPaged;
+using TaskManager.Application.UseCases.Tasks.Register;
 
 namespace TaskManager.Application;
 
@@ -14,6 +15,7 @@ public static class DependencyInjectionExtension
 
     public static void AddUseCases(IServiceCollection services)
     {
+        services.AddScoped<IRegisterTaskUseCase, RegisterTaskUseCase>();
         services.AddScoped<IGetAllTasksPagedUseCase, GetAllTasksPagedUseCase>();
     }
 
