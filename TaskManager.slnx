@@ -7,5 +7,9 @@
     <Project Path="src/TaskManager.Exceptions/TaskManager.Exceptions.csproj" />
     <Project Path="src/TaskManager.Infra/TaskManager.Infra.csproj" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/CommonTestUtilities/CommonTestUtilities.csproj" Id="0b5bd145-8db1-4906-aae1-f521f4fa41a5" />
+    <Project Path="tests/UseCases.Tests/UseCases.Tests.csproj" Id="829df345-6b20-44db-b01d-7649e0561ba0" />
+    <Project Path="tests/Validators.Tests/Validators.Tests.csproj" Id="69676574-c6e1-46a3-9325-7472ad6131f2" />
+  </Folder>
 </Solution>
