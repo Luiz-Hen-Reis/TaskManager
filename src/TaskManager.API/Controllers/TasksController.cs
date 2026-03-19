@@ -9,7 +9,6 @@ public class TasksController : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType(typeof(ResponseTasksJson), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> GetAllTasks(
         [FromServices] IGetAllTasksPagedUseCase useCase,
         [FromQuery] int page = 1,
@@ -19,12 +18,7 @@ public class TasksController : ControllerBase
     {
         var response = await useCase.Execute(page, limit, status);
 
-        if (response.Tasks.Count != 0)
-        {
-            return Ok(response);
-        }
-
-        return NoContent();
+        return Ok(response);
     }
     
 }
