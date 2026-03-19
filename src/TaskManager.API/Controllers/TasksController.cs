@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using TaskManager.Application.UseCases.Tasks.GetAllPaged;
+using TaskManager.Application.UseCases.Tasks.Register;
+using TaskManager.Communication.Requests;
 using TaskManager.Communication.Responses;
 namespace TaskManager.API.Controllers;
 
@@ -7,6 +9,17 @@ namespace TaskManager.API.Controllers;
 [ApiController]
 public class TasksController : ControllerBase
 {
+    [HttpPost]
+    [ProducesResponseType(typeof(ResponseTaskJson), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> RegisterTask([FromServices] IRegisterTaskUseCase useCase,
+        [FromBody] RequestRegisterTaskJson request)
+    {
+        var response = await useCase.Execute(request);
+
+        return Created(string.Empty, response);
+    }
+
     [HttpGet]
     [ProducesResponseType(typeof(ResponseTasksJson), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllTasks(
