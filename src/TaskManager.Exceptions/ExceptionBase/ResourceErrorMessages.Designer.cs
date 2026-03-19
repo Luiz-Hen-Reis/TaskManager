@@ -70,6 +70,24 @@ namespace TaskManager.Exceptions.ExceptionBase {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid status transition. The flow must be: Pending → InProgress → Done.
+        /// </summary>
+        public static string INVALID_STATUS_TRANSITION {
+            get {
+                return ResourceManager.GetString("INVALID_STATUS_TRANSITION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Task is already done and cannot be updated.
+        /// </summary>
+        public static string TASK_ALREADY_DONE {
+            get {
+                return ResourceManager.GetString("TASK_ALREADY_DONE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Task Not Found.
         /// </summary>
         public static string TASK_NOT_FOUND {

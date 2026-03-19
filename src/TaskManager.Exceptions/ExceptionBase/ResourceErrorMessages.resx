@@ -120,6 +120,12 @@
   <data name="DESCRIPTION_TOO_LONG" xml:space="preserve">
     <value>Description must have a maximum of 500 characters</value>
   </data>
+  <data name="INVALID_STATUS_TRANSITION" xml:space="preserve">
+    <value>Invalid status transition. The flow must be: Pending → InProgress → Done</value>
+  </data>
+  <data name="TASK_ALREADY_DONE" xml:space="preserve">
+    <value>Task is already done and cannot be updated</value>
+  </data>
   <data name="TASK_NOT_FOUND" xml:space="preserve">
     <value>Task Not Found</value>
   </data>
