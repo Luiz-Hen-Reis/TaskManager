@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using TaskManager.Application.UseCases.Tasks.GetAllPaged;
+using TaskManager.Communication.Responses;
 namespace TaskManager.API.Controllers;
 
 [Route("api/[controller]")]
@@ -7,6 +8,8 @@ namespace TaskManager.API.Controllers;
 public class TasksController : ControllerBase
 {
     [HttpGet]
+    [ProducesResponseType(typeof(ResponseTasksJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> GetAllTasks(
         [FromServices] IGetAllTasksPagedUseCase useCase,
         [FromQuery] int page = 1,
