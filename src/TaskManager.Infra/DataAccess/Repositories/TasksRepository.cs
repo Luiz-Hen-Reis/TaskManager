@@ -30,4 +30,9 @@ internal class TasksRepository : ITasksReadOnlyRepository, ITasksWriteOnlyReposi
 
         return await query.Skip(page - 1).Take(pageSize).ToListAsync();
     }
+
+    public async Task<TaskItem?> GetById(Guid id)
+    {
+        return await _dbContext.Tasks.AsNoTracking().SingleOrDefaultAsync(task => task.Id == id);
+    }
 }
