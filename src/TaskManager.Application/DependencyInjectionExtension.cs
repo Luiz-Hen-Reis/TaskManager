@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using TaskManager.Application.AutoMapper;
+using TaskManager.Application.UseCases.Tasks.Delete;
 using TaskManager.Application.UseCases.Tasks.GetAllPaged;
 using TaskManager.Application.UseCases.Tasks.GetById;
 using TaskManager.Application.UseCases.Tasks.Register;
@@ -21,6 +22,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IGetAllTasksPagedUseCase, GetAllTasksPagedUseCase>();
         services.AddScoped<IGetTaskByIdUseCase, GetTaskByIdUseCase>();
         services.AddScoped<IUpdateTaskUseCase, UpdateTaskUseCase>();
+        services.AddScoped<IDeleteTaskUseCase, DeleteTaskUseCase>();
     }
 
     public static void AddAutoMapper(IServiceCollection services)
