@@ -1,4 +1,17 @@
 services:
+  api:
+    build:
+      context: .
+      dockerfile: src/TaskManager.API/Dockerfile
+    container_name: taskmanager-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ConnectionStrings__Connection=Server=db;Database=taskmanager;User=root;Password=root;
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      db:
+        condition: service_healthy
   db:
     image: mysql:8.0
     restart: always
