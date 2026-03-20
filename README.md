@@ -234,9 +234,20 @@ Pending → InProgress → Done
 
 **Repositórios separados por responsabilidade** — `ITasksReadOnlyRepository`, `ITasksWriteOnlyRepository` e `ITasksUpdateOnlyRepository` seguindo o princípio de segregação de interfaces (ISP).
 
+**Tarefas `Done` são completamente imutáveis** — o documento restringe apenas alterações de status para tarefas finalizadas, porém optamos por bloquear qualquer tipo de alteração (título e descrição inclusos), tratando tarefas encerradas como registros de auditoria imutáveis.
+
 **Tarefas `Done` podem ser removidas** — o documento especifica apenas restrição de atualização para tarefas finalizadas, não de remoção.
 
 **Tratamento global de exceções** — todas as exceções são capturadas por um `ExceptionFilter` global, garantindo respostas de erro consistentes em todos os endpoints.
+
+---
+
+## Possíveis Evoluções
+
+**Internacionalização (i18n)** — implementar um middleware de cultura (`RequestLocalizationMiddleware`) para detectar o idioma do cliente via header `Accept-Language` e retornar as mensagens de erro do `ResourceErrorMessages` no idioma correspondente. O `ResourceErrorMessages` já está centralizado, o que facilita a adição de novos arquivos de recursos por idioma (`.resx`) sem alterar a lógica de negócio.
+
+**Soft Delete** — ao invés de remover fisicamente os registros, adicionar um campo `DeletedAt` na entidade `TaskItem` e filtrar automaticamente os registros deletados nas queries via query filter global do EF Core, preservando o histórico e permitindo auditoria:
+
 
 ---
 
