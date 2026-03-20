@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using TaskManager.Application.Extensions;
 using TaskManager.Communication.Responses;
 using TaskManager.Domain.Repositories.Tasks;
 using TaskManager.Exceptions.ExceptionBase;
@@ -18,11 +19,7 @@ public class GetTaskByIdUseCase : IGetTaskByIdUseCase
 
     public async Task<ResponseTaskJson> Execute(string id)
     {
-        if (!Guid.TryParse(id, out var taskId))
-        {
-            throw new NotFoundException(ResourceErrorMessages.TASK_NOT_FOUND);
-        }
-
+        var taskId = id.ToGuidOrNotFoundException();
 
         var result = await _repository.GetById(taskId);
 

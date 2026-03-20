@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using TaskManager.Application.Extensions;
 using TaskManager.Communication.Requests;
 using TaskManager.Domain.Enums;
 using TaskManager.Domain.Repositories;
@@ -24,10 +25,7 @@ public class UpdateTaskUseCase : IUpdateTaskUseCase
     {
         Validate(request);
 
-        if (!Guid.TryParse(id, out var taskId))
-        {
-            throw new NotFoundException(ResourceErrorMessages.TASK_NOT_FOUND);
-        }
+        var taskId = id.ToGuidOrNotFoundException();
 
         var task = await _repository.GetById(taskId);
 
