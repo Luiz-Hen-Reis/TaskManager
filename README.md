@@ -131,9 +131,7 @@ docker-compose down -v
 ```bash
 dotnet restore
 
-dotnet ef database update \
-  --project .\TaskManager.Infra\ \
-  --startup-project .\TaskManager.API\
+dotnet ef database update --project .\src\TaskManager.Infra\ --startup-project .\src\TaskManager.API\
 ```
 
 **Rodar a API:**
