@@ -1,6 +1,8 @@
+using Microsoft.EntityFrameworkCore;
 using TaskManager.API.Filters;
 using TaskManager.Application;
 using TaskManager.Infra;
+using TaskManager.Infra.DataAccess;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,5 +31,12 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<TaskManagerDbContext>();
+    db.Database.Migrate();
+}
 
 app.Run();
