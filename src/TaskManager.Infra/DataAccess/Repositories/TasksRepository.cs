@@ -45,4 +45,18 @@ internal class TasksRepository : ITasksReadOnlyRepository, ITasksWriteOnlyReposi
     {
         _dbContext.Tasks.Update(task);
     }
+
+    public async Task<bool> Delete(Guid id)
+    {
+        var result = await _dbContext.Tasks.FirstOrDefaultAsync(task => task.Id == id);
+
+        if (result is null)
+        {
+            return false;
+        }
+
+        _dbContext.Tasks.Remove(result);
+
+        return true;
+    }
 }
