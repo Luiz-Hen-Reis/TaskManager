@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using TaskManager.Application.UseCases.Tasks.Delete;
 using TaskManager.Application.UseCases.Tasks.GetAllPaged;
 using TaskManager.Application.UseCases.Tasks.GetById;
 using TaskManager.Application.UseCases.Tasks.Register;
@@ -63,5 +64,17 @@ public class TasksController : ControllerBase
 
         return NoContent();
     }
-    
+
+    [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteTask(
+        [FromServices] IDeleteTaskUseCase useCase,
+        [FromRoute] string id
+     )
+    {
+        await useCase.Execute(id);
+
+        return NoContent();
+    }
 }
