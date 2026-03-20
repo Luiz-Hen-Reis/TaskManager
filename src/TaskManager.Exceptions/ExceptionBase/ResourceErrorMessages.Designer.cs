@@ -70,7 +70,7 @@ namespace TaskManager.Exceptions.ExceptionBase {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Invalid status transition. The flow must be: Pending → InProgress → Done.
+        ///   Looks up a localized string similar to Invalid status transition. The flow must be: Pending → In_Progress → Done.
         /// </summary>
         public static string INVALID_STATUS_TRANSITION {
             get {
