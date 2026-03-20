@@ -127,17 +127,17 @@ docker-compose down -v
 }
 ```
 
-**Restaurar dependências e aplicar migrations:**
+**Restaurar dependências:**
 ```bash
 dotnet restore
-
-dotnet ef database update --project .\src\TaskManager.Infra\ --startup-project .\src\TaskManager.API\
 ```
 
 **Rodar a API:**
 ```bash
 dotnet run --project .\src\TaskManager.API\
 ```
+
+> As migrations são aplicadas automaticamente na inicialização da aplicação via `Database.Migrate()`.
 
 ---
 
@@ -248,6 +248,9 @@ Pending → InProgress → Done
 
 **Soft Delete** — ao invés de remover fisicamente os registros, adicionar um campo `DeletedAt` na entidade `TaskItem` e filtrar automaticamente os registros deletados nas queries via query filter global do EF Core, preservando o histórico e permitindo auditoria:
 
+```csharp
+modelBuilder.Entity<TaskItem>().HasQueryFilter(t => t.DeletedAt == null);
+```
 
 ---
 
