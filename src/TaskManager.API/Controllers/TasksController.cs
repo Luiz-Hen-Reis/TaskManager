@@ -2,6 +2,7 @@
 using TaskManager.Application.UseCases.Tasks.GetAllPaged;
 using TaskManager.Application.UseCases.Tasks.GetById;
 using TaskManager.Application.UseCases.Tasks.Register;
+using TaskManager.Application.UseCases.Tasks.Update;
 using TaskManager.Communication.Requests;
 using TaskManager.Communication.Responses;
 namespace TaskManager.API.Controllers;
@@ -46,6 +47,21 @@ public class TasksController : ControllerBase
         var response = await useCase.Execute(id);
 
         return Ok(response);
+    }
+
+    [HttpPatch("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> UpdateTask(
+        [FromServices] IUpdateTaskUseCase useCase,
+        [FromRoute] string id,
+        [FromBody] RequestUpdateTaskJson request
+     )
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
     }
     
 }
