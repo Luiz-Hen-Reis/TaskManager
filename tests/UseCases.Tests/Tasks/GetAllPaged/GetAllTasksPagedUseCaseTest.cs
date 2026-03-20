@@ -65,4 +65,38 @@ public class GetAllTasksPagedUseCaseTest
         result.Should().NotBeNull();
         result.Tasks.Should().NotBeEmpty();
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(-10)]
+    public async Task Success_NormalizesPage_WhenPageIsInvalid(int invalidPage)
+    {
+        var repository = TasksReadOnlyRepositoryBuilder.Build();
+        var mapper = MapperBuilder.Build();
+
+        var useCase = new GetAllTasksPagedUseCase(repository.Object, mapper);
+
+        var result = await useCase.Execute(invalidPage, 10, null);
+
+        result.Should().NotBeNull();
+        result.Tasks.Should().NotBeEmpty();
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(-10)]
+    public async Task Success_NormalizesLimit_WhenLimitIsInvalid(int invalidLimit)
+    {
+        var repository = TasksReadOnlyRepositoryBuilder.Build();
+        var mapper = MapperBuilder.Build();
+
+        var useCase = new GetAllTasksPagedUseCase(repository.Object, mapper);
+
+        var result = await useCase.Execute(1, invalidLimit, null);
+
+        result.Should().NotBeNull();
+        result.Tasks.Should().NotBeEmpty();
+    }
 }

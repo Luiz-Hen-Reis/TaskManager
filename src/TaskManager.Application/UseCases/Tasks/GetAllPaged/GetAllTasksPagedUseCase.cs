@@ -18,16 +18,26 @@ public class GetAllTasksPagedUseCase : IGetAllTasksPagedUseCase
 
     public async Task<ResponseTasksJson> Execute(int page, int limit, string? status = null)
     {
-        TaskItemStatus? mappedStatus = null;
+        var (normalizedPage, normalizedLimit, mappedStatus) = NormalizeParams(page, limit, status);
 
-        if (!string.IsNullOrEmpty(status) && Enum.TryParse<TaskItemStatusFilter>(status, ignoreCase: true, out var parsed))
-            mappedStatus = (TaskItemStatus)parsed;
-
-        var tasks = await _repository.GetAllPaged(page, limit, mappedStatus);
+        var tasks = await _repository.GetAllPaged(normalizedPage, normalizedLimit, mappedStatus);
 
         return new ResponseTasksJson
         {
             Tasks = _mapper.Map<List<ResponseShortTaskJson>>(tasks)
         };
+    }
+
+    private (int page, int limit, TaskItemStatus? status) NormalizeParams(int page, int limit, string? status)
+    {
+        var normalizedPage = page <= 0 ? 1 : page;
+        var normalizedLimit = limit <= 0 ? 10 : limit;
+
+        TaskItemStatus? mappedStatus = null;
+
+        if (!string.IsNullOrEmpty(status) && Enum.TryParse<TaskItemStatusFilter>(status, ignoreCase: true, out var parsed))
+            mappedStatus = (TaskItemStatus)parsed;
+
+        return (normalizedPage, normalizedLimit, mappedStatus);
     }
 }

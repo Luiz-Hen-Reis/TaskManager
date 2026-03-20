@@ -25,10 +25,13 @@ internal class TasksRepository : ITasksReadOnlyRepository, ITasksWriteOnlyReposi
 
         if (status.HasValue)
         {
-            query = query.Where(t => t.Status == status);
+            query = query.Where(t => t.Status == status.Value);
         }
 
-        return await query.Skip(page - 1).Take(pageSize).ToListAsync();
+        return await query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
     }
 
      async Task<TaskItem?> ITasksReadOnlyRepository.GetById(Guid id)
